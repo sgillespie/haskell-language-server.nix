@@ -4,7 +4,7 @@
     nixpkgs.follows = "haskellNix/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     hls = {
-      url = "github:haskell/haskell-language-server/2.12.0.0";
+      url = "github:haskell/haskell-language-server/2.13.0.0";
       flake = false;
     };
   };
@@ -13,7 +13,7 @@
       flake-utils.lib.eachDefaultSystem (system:
         let
           compilers = [ "ghc96" "ghc98" "ghc910" "ghc912" ];
-          defaultCompiler = "ghc98";
+          defaultCompiler = "ghc910";
           inherit (pkgs) lib;
 
           overlays = [
