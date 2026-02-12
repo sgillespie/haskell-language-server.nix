@@ -2,6 +2,8 @@
 
 > Improve Haskell Language Server hacking experience with a local Hoogle server.
 
+> Try to force CI
+
 ## Background
 
 When hacking on Haskell Language Server, Hoogle is an essential resource. However, if you've
