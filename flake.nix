@@ -44,9 +44,18 @@
 
           flake = project.flake {};
         in flake // {
-          legacyPackages = pkgs;
-          packages.project = project;
-      });
+          packages = {
+          } // 
+            lib.filterAttrs 
+              (n: v: lib.hasSuffix "haskell-language-server:exe:haskell-language-server" n)
+              flake.packages;
+
+        }) // flake-utils.lib.eachSystem [ "aarch64-linux" "x86_64-linux" ] (system: {
+          hydraJobs = {
+            packages = self.packages.${system};
+            devShells = self.devShells.${system};
+          };
+        });
 
   nixConfig = {
     extra-substituters = ["https://cache.iog.io"];
