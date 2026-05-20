@@ -4,7 +4,7 @@
     nixpkgs.follows = "haskellNix/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     hls = {
-      url = "github:haskell/haskell-language-server/2.13.0.0";
+      url = "github:haskell/haskell-language-server/2.14.0.0";
       flake = false;
     };
   };
@@ -38,6 +38,16 @@
               lib.optionalString 
                 (lib.hasPrefix "ghc912" config.compiler-nix-name) 
                 "--disable-benchmarks";
+
+            # Force cabal to use the GHC-bundled happy library. Without this, evaluation 
+            # may fail with:
+            #
+            #     error: Multiple versions for happy ["2.1.7","2.2"]
+            #
+            # TODO: Try removing it after the next HLS release (2.15+)
+            cabalProject = ''
+              constraint: happy installed
+            '';
 
             evalSystem = "x86_64-linux";
           });
